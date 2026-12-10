@@ -103,3 +103,87 @@ footer .developer-credit{margin-top:10px}
  .section{padding-inline:20px}
  .footer-links{gap:10px}
 }
+
+
+/* Final responsive correction — prevent clipped content at every viewport */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+main,.hero,.section,.contact,footer{width:100%;max-width:100%;min-width:0}
+.hero{grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);gap:clamp(24px,4vw,56px);padding-left:clamp(24px,5vw,80px);padding-right:clamp(24px,5vw,80px)}
+.hero-copy,.hero-visual,.section-main,.section-heading,.contact>div,.enquiry-form{min-width:0;max-width:100%}
+.hero h1{max-width:100%;font-size:clamp(56px,7.2vw,104px);overflow-wrap:anywhere}
+.hero-intro{width:100%;max-width:390px}
+.hero-actions{flex-wrap:wrap}
+.section{grid-template-columns:minmax(120px,.28fr) minmax(0,1fr);gap:clamp(22px,4vw,56px)}
+.contact{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px)}
+@media(min-width:801px) and (max-width:1100px){
+ .hero{min-height:0;padding-top:60px;padding-bottom:70px}
+ .hero h1{font-size:clamp(54px,6.5vw,76px)}
+ .hero-visual{height:clamp(350px,44vw,470px)}
+ .nav{gap:clamp(12px,1.8vw,22px)}
+ .section{padding:85px 6%}
+}
+@media(max-width:800px){
+ .hero{display:flex;flex-direction:column;align-items:stretch;padding:0 6% 52px;gap:0}
+ .hero-copy{width:100%;padding:56px 0 34px}
+ .hero h1{font-size:clamp(46px,10.5vw,76px);line-height:.98;letter-spacing:-.065em;max-width:100%;overflow-wrap:normal}
+ .hero h1 em{display:inline;overflow-wrap:anywhere}
+ .hero-intro{font-size:16px;line-height:1.65;max-width:100%}
+ .hero-actions{display:flex;flex-wrap:wrap;gap:16px}
+ .hero-actions .button{max-width:100%;white-space:normal}
+ .hero-meta{flex-wrap:wrap;gap:12px 22px}
+ .hero-visual{width:100%;height:clamp(260px,58vw,420px);min-width:0}
+ .section{display:block;padding:70px 7%}
+ .section-main{width:100%}
+ .section-heading{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+ .section-heading>p{max-width:100%;margin:0}
+ .project-grid,.property-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
+ .card-image{height:clamp(190px,34vw,290px)}
+ .property-image{height:clamp(180px,30vw,250px)}
+ .process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .contact{grid-template-columns:minmax(0,1fr);gap:30px;padding:68px 7%}
+ footer{flex-wrap:wrap}
+ footer .developer-credit{flex-basis:100%}
+}
+@media(max-width:560px){
+ .topbar{padding:0 5%;font-size:6px;letter-spacing:.08em;white-space:nowrap}
+ .site-header{padding:0 6%;height:72px}
+ .brand{gap:9px;font-size:10px}
+ .brand-symbol{font-size:38px}
+ .hero{padding:0 6% 44px}
+ .hero-copy{padding:48px 0 30px}
+ .hero .eyebrow{font-size:7px;letter-spacing:.14em;overflow-wrap:anywhere}
+ .hero h1{font-size:clamp(38px,10.2vw,54px);line-height:1;letter-spacing:-.07em;margin:28px 0 20px}
+ .hero h1 em{white-space:normal}
+ .hero-intro{font-size:15px;line-height:1.65}
+ .hero-actions{align-items:flex-start;gap:18px}
+ .hero-actions .button{padding:15px 14px;font-size:8px;gap:10px}
+ .text-link{font-size:8px}
+ .hero-meta{font-size:6px;letter-spacing:.1em}
+ .hero-visual{height:260px}
+ .section{padding:58px 6%}
+ .intro h2,.section h2{font-size:clamp(36px,9vw,50px);overflow-wrap:anywhere}
+ .intro-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+ .project-grid,.property-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+ .card-image{height:clamp(220px,68vw,320px)}
+ .property-image{height:clamp(210px,62vw,290px)}
+ .card-meta h3,.property-meta h3{font-size:22px}
+ .statement{padding:68px 6%}
+ .statement h2{font-size:clamp(36px,9vw,52px)}
+ .process-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+ .contact{padding:58px 6%}
+ .contact h2{font-size:clamp(46px,12vw,64px);overflow-wrap:anywhere}
+ footer{padding:26px 6%;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+ footer .developer-credit{width:100%;font-size:12px;padding:15px 8px 3px}
+ .footer-links{width:100%;flex-wrap:wrap;gap:13px}
+ .manager{width:min(100%,520px);padding:16px}
+ .manager-tabs{gap:0;justify-content:space-between}
+ .tab{font-size:8px;padding:11px 5px}
+ .editor-form{padding:13px}
+}
+@media(max-width:380px){
+ .hero h1{font-size:clamp(36px,9.8vw,42px)}
+ .hero-actions{flex-direction:column;align-items:flex-start}
+ .hero-visual{height:235px}
+ .topbar{font-size:5.5px}
+}
