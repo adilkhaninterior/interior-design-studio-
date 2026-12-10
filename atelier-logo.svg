@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4dfb0"/><stop offset=".5" stop-color="#b99a65"/><stop offset="1" stop-color="#f2d9a4"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<rect width="900" height="520" fill="#11130f"/>
-<g fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
-<path d="M280 212V140l100-82 104 82v72M380 58l0-24 105 82M464 212V140l80-64 80 64v72"/>
-<path d="M323 173h39v39h-39zM416 173h39v39h-39zM510 173h39v39h-39z"/>
-<path d="M240 234c115-45 200-85 290-95 87-10 139 10 190 39"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 260">
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d9a5"/><stop offset=".48" stop-color="#b99a65"/><stop offset="1" stop-color="#e6c98f"/></linearGradient></defs>
+<g fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M32 151V91L112 25l82 66v60M112 25v-9l91 73M194 151V99l65-51 66 51v52"/>
+<path d="M73 151v-35h34v35M133 151v-35h34v35M223 151v-35h34v35"/>
+<path d="M18 163c82-34 145-60 225-62 39-1 69 8 99 23" stroke-width="5"/>
+<path d="M42 184h300" stroke-width="2" opacity=".65"/>
 </g>
-<text x="450" y="340" text-anchor="middle" fill="url(#g)" font-family="Georgia,serif" font-size="104" letter-spacing="18">ATELIER</text>
-<path d="M115 372H785" stroke="url(#g)" stroke-width="2"/>
-<text x="450" y="420" text-anchor="middle" fill="#e7d5b5" font-family="Arial,sans-serif" font-size="25" letter-spacing="9">INTERIOR DESIGN STUDIO</text>
-<text x="450" y="474" text-anchor="middle" fill="#b99a65" font-family="Arial,sans-serif" font-size="16" letter-spacing="8">DESIGN • INSPIRE • LIVE BETTER</text>
+<text x="390" y="117" fill="#ead9b9" font-family="Georgia,serif" font-size="92" letter-spacing="19">ATELIER</text>
+<text x="398" y="164" fill="#c6bba8" font-family="Arial,sans-serif" font-size="25" letter-spacing="9">INTERIOR DESIGN STUDIO</text>
+<path d="M397 190H1040" stroke="url(#gold)" stroke-width="2" opacity=".65"/>
+<text x="398" y="226" fill="#b99a65" font-family="Arial,sans-serif" font-size="18" letter-spacing="6">SPACES SHAPED WITH INTENTION  ·  DESIGN WORLDWIDE</text>
 </svg>
