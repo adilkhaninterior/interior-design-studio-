@@ -198,3 +198,14 @@ main,.hero,.section,.contact,footer{width:100%;max-width:100%;min-width:0}
 .studio-social-link small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
 .studio-social-link i{margin-left:auto;color:var(--gold);font-style:normal}
 @media(max-width:560px){.studio-social-links{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:26px}.studio-social-link{padding:13px 14px}.studio-social-link small{font-size:10px}}
+
+/* Contact-page social panel: full width inside the light enquiry section */
+#contact .studio-social-links{grid-column:1/-1;width:100%;max-width:none;margin:38px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#contact .studio-social-link{border:1px solid rgba(35,30,23,.22);color:#211d17;background:rgba(255,255,255,.12);padding:18px 14px;gap:10px}
+#contact .studio-social-link:hover{border-color:#8f7650;background:rgba(255,255,255,.28)}
+#contact .studio-social-link .social-icon{border-color:rgba(75,61,43,.4);color:#806846}
+#contact .studio-social-link b{color:#29241d}
+#contact .studio-social-link small{color:#71695e}
+#contact .studio-social-link i{color:#806846}
+@media(max-width:800px){#contact .studio-social-links{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:30px}}
+@media(max-width:560px){#contact .studio-social-links{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:26px}#contact .studio-social-link{padding:14px}}
