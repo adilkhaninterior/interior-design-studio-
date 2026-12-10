@@ -12,5 +12,5 @@
 @media(max-width:800px){.hero-visual{height:390px}}
 
 
-/* Simple developer credit */
-.developer-credit{width:100%;padding:16px 12px 22px;text-align:center;background:#0b0b09;color:#b69a6b;font-size:11px;letter-spacing:.12em}
+/* Elegant integrated developer credit */
+footer .developer-credit{flex:0 0 100%;width:100%;display:flex;justify-content:center;align-items:center;margin-top:8px;padding:18px 12px 5px;border-top:1px solid rgba(182,154,107,.28);text-align:center;background:transparent;color:#c5a875;font-family:var(--serif);font-size:14px;letter-spacing:.08em;line-height:1.5}
