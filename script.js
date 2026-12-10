@@ -26,3 +26,91 @@ $("#export-data").addEventListener("click",()=>{const a=document.createElement("
 $("#reset-data").addEventListener("click",()=>{if(!confirm("Reset all local preview edits?"))return;data=clone(defaults);save();render();alert("Demo content restored.")});
 $("#enquiry-form").addEventListener("submit",e=>{e.preventDefault();const f=e.currentTarget,s=encodeURIComponent("Website enquiry — "+f.interest.value),b=encodeURIComponent("Name: "+f.name.value+"\nEmail: "+f.email.value+"\nInterest: "+f.interest.value+"\n\n"+f.message.value);location.href="mailto:"+(data.studio.email||"hello@example.com")+"?subject="+s+"&body="+b});
 const menu=$(".menu-toggle"),nav=$(".nav");menu.addEventListener("click",()=>{const o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(o));menu.textContent=o?"×":"☰"});$$(".nav a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));render();
+
+// --- Supabase shared CMS bridge ---
+(async function atelierSupabaseCMS(){
+  const cfg=window.ATELIER_SUPABASE_CONFIG;
+  const warning=document.querySelector(".manager-warning");
+  if(!cfg || !window.supabase){ if(warning) warning.textContent="Supabase connection library/configuration could not load. Refresh the page and try again."; return; }
+  const client=window.supabase.createClient(cfg.url,cfg.publishableKey);
+  let signedIn=false, busy=false;
+  const escCMS=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  if(warning) warning.innerHTML='<b>Shared Studio Manager</b><div id="cms-auth" style="margin-top:10px"><form id="cms-login" style="display:grid;gap:8px"><input name="email" type="email" required placeholder="Admin email" autocomplete="username"><input name="password" type="password" required placeholder="Password" autocomplete="current-password"><button class="button button-gold" type="submit">Admin sign in</button><small id="cms-auth-status">Sign in with the admin account created in Supabase Authentication.</small></form><button id="cms-logout" class="button button-outline" type="button" hidden>Sign out</button></div>';
+  const status=msg=>{const el=document.querySelector("#cms-auth-status");if(el)el.textContent=msg;};
+  const setAuth=async session=>{
+    signedIn=!!session;
+    const form=document.querySelector("#cms-login"),logout=document.querySelector("#cms-logout");
+    if(form)form.hidden=signedIn;
+    if(logout)logout.hidden=!signedIn;
+    if(warning)warning.querySelector("b").textContent=signedIn?"Connected — shared CMS":"Shared Studio Manager";
+    if(signedIn){status("Signed in. Changes save to the shared website database.");await loadAll();}
+    else status("Sign in with your admin account created in Supabase Authentication.");
+  };
+  document.querySelector("#cms-login").addEventListener("submit",async e=>{
+    e.preventDefault();const f=e.currentTarget;status("Signing in…");
+    const {data,error}=await client.auth.signInWithPassword({email:f.email.value.trim(),password:f.password.value});
+    if(error){status(error.message);return;}await setAuth(data.session);
+  });
+  document.querySelector("#cms-logout").addEventListener("click",async()=>{await client.auth.signOut();await setAuth(null);});
+  client.auth.onAuthStateChange((_event,session)=>{setAuth(session);});
+  async function loadAll(){
+    const [p,r,s]=await Promise.all([
+      client.from("projects").select("*").order("created_at"),
+      client.from("properties").select("*").order("created_at"),
+      client.from("studio_settings").select("*").eq("id","default").maybeSingle()
+    ]);
+    if(p.error||r.error||s.error){status("Database read error: "+(p.error||r.error||s.error).message);return;}
+    data.projects=(p.data||[]).map(x=>({...x,tone:""}));
+    data.properties=(r.data||[]).map(x=>({...x,tone:""}));
+    if(s.data)data.studio={name:s.data.name,email:s.data.email,whatsapp:s.data.whatsapp||"",intro:s.data.intro||""};
+    render();const sf=document.querySelector("#studio-form").elements;
+    ["name","email","whatsapp","intro"].forEach(k=>{if(sf.namedItem(k))sf.namedItem(k).value=data.studio[k]||"";});
+    status("Connected. Projects and properties are shared across visitors.");
+  }
+  async function upload(file){
+    if(!file)return "";
+    if(!file.type.startsWith("image/"))throw Error("Choose an image file.");
+    if(file.size>12*1024*1024)throw Error("Image must be smaller than 12 MB.");
+    const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+    const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+    const {error}=await client.storage.from("site-media").upload(path,file,{upsert:false,contentType:file.type});
+    if(error)throw error;
+    return client.storage.from("site-media").getPublicUrl(path).data.publicUrl;
+  }
+  function intercept(form,handler){
+    form.addEventListener("submit",async e=>{
+      e.preventDefault();e.stopImmediatePropagation();
+      if(!signedIn){alert("Please sign in to the Studio Manager first.");return;}
+      if(busy)return;busy=true;
+      try{await handler(form);await loadAll();form.reset();if(form.elements.id)form.elements.id.value="";alert("Saved to the shared website.");}
+      catch(err){alert("Save failed: "+(err.message||err));}
+      finally{busy=false;}
+    },true);
+  }
+  intercept(document.querySelector("#project-form"),async form=>{
+    const f=form.elements,old=f.id.value;const image=await upload(f.image.files[0]);
+    const row={id:old||"p"+Date.now(),title:f.title.value.trim(),category:f.category.value,location:f.location.value.trim(),description:f.description.value.trim(),image:image||(data.projects.find(x=>x.id===old)||{}).image||null};
+    const q=old?client.from("projects").update(row).eq("id",old):client.from("projects").insert(row);
+    const {error}=await q;if(error)throw error;
+  });
+  intercept(document.querySelector("#property-form"),async form=>{
+    const f=form.elements,old=f.id.value;const image=await upload(f.image.files[0]);
+    const row={id:old||"r"+Date.now(),title:f.title.value.trim(),category:f.category.value,location:f.location.value.trim(),price:f.price.value.trim(),bedrooms:f.bedrooms.value,bathrooms:f.bathrooms.value,area:f.area.value.trim(),status:f.status.value,description:f.description.value.trim(),image:image||(data.properties.find(x=>x.id===old)||{}).image||null};
+    const q=old?client.from("properties").update(row).eq("id",old):client.from("properties").insert(row);
+    const {error}=await q;if(error)throw error;
+  });
+  document.querySelector("#studio-form").addEventListener("submit",async e=>{
+    e.preventDefault();e.stopImmediatePropagation();if(!signedIn){alert("Please sign in first.");return;}
+    const f=e.currentTarget.elements,row={id:"default",name:f.name.value.trim()||"ATELIER",email:f.email.value.trim()||"hello@example.com",whatsapp:f.whatsapp.value.trim(),intro:f.intro.value.trim()};
+    const {error}=await client.from("studio_settings").upsert(row);if(error)alert(error.message);else{data.studio=row;alert("Studio details saved to the shared website.");}
+  },true);
+  document.addEventListener("click",async e=>{
+    const b=e.target.closest("[data-delete]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+    if(!signedIn){alert("Please sign in first.");return;}
+    if(!confirm("Delete this item from the shared website?"))return;
+    const table=b.dataset.delete==="projects"?"projects":"properties";
+    const {error}=await client.from(table).delete().eq("id",b.dataset.id);
+    if(error)alert(error.message);else await loadAll();
+  },true);
+  const {data:{session}}=await client.auth.getSession();await setAuth(session);
+})();
