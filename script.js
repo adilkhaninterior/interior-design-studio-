@@ -112,5 +112,5 @@ const menu=$(".menu-toggle"),nav=$(".nav");menu.addEventListener("click",()=>{co
     const {error}=await client.from(table).delete().eq("id",b.dataset.id);
     if(error)alert(error.message);else await loadAll();
   },true);
-  const {data:{session}}=await client.auth.getSession();await setAuth(session);
+  const {data:{session}}=await client.auth.getSession();await setAuth(session);if(!session)await loadAll();
 })();
