@@ -220,3 +220,20 @@ main,.hero,.section,.contact,footer{width:100%;max-width:100%;min-width:0}
 .site-header .brand-logo{display:block!important;width:190px!important;height:62px!important;max-width:48vw;max-height:none!important;object-fit:contain;object-position:left center;visibility:visible;opacity:1}
 @media(max-width:800px){.site-header .brand-logo{width:190px!important;height:58px!important;max-width:52vw}}
 @media(max-width:380px){.site-header .brand-logo{width:160px!important;height:54px!important;max-width:48vw}}
+
+/* Refined horizontal brand lockup: balanced header proportions */
+.site-header{height:104px!important;padding-left:5%!important;padding-right:5%!important;gap:28px}
+.site-header .brand{flex:0 1 390px!important;width:min(390px,42vw)!important;min-width:0}
+.site-header .brand-logo{width:100%!important;height:auto!important;max-width:390px!important;max-height:88px!important;object-fit:contain;object-position:left center}
+.site-header .nav{flex:1;justify-content:flex-end;gap:clamp(13px,2vw,28px)}
+@media(max-width:800px){
+.site-header{height:88px!important;padding:0 6%!important;gap:12px}
+.site-header .brand{width:min(340px,calc(100% - 64px))!important;flex:0 1 auto!important}
+.site-header .brand-logo{width:100%!important;height:auto!important;max-width:340px!important;max-height:72px!important}
+.site-header .menu-toggle{flex:0 0 42px}
+}
+@media(max-width:380px){
+.site-header{height:80px!important}
+.site-header .brand{width:calc(100% - 58px)!important}
+.site-header .brand-logo{max-height:64px!important}
+}
