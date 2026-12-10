@@ -10,3 +10,6 @@
 .property-card:nth-child(1) .property-image{background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85')!important}
 .property-card:nth-child(2) .property-image{background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85')!important}
 @media(max-width:800px){.hero-visual{height:390px}}
+
+/* Developer credit */
+.developer-credit{width:100%;text-align:center;color:var(--muted);font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}.developer-credit strong{color:var(--gold);font-weight:500}
