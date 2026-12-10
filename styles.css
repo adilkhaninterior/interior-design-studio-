@@ -187,3 +187,14 @@ main,.hero,.section,.contact,footer{width:100%;max-width:100%;min-width:0}
  .hero-visual{height:235px}
  .topbar{font-size:5.5px}
 }
+
+/* Studio contact and social links */
+.studio-social-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:34px;max-width:760px}
+.studio-social-link{display:flex;align-items:center;gap:13px;min-width:0;padding:15px 16px;border:1px solid rgba(182,154,107,.28);color:var(--text);text-decoration:none;transition:border-color .2s,background .2s}
+.studio-social-link:hover{border-color:var(--gold);background:rgba(182,154,107,.07)}
+.studio-social-link .social-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(182,154,107,.55);border-radius:50%;color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.04em}
+.studio-social-link>span:nth-child(2){display:flex;flex-direction:column;gap:4px;min-width:0}
+.studio-social-link b{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.studio-social-link small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.studio-social-link i{margin-left:auto;color:var(--gold);font-style:normal}
+@media(max-width:560px){.studio-social-links{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:26px}.studio-social-link{padding:13px 14px}.studio-social-link small{font-size:10px}}
